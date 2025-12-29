@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Fatma</title>
+<style>
+body {
+    margin:0; height:100vh;
+    display:flex; justify-content:center; align-items:center; flex-direction:column;
+    font-family:'Segoe UI',sans-serif; text-align:center; overflow:hidden;
+    background: linear-gradient(-45deg, #ff5f6d, #ffc371, #ff9a9e, #ffecd2);
+    background-size: 400% 400%;
+    animation: gradientBG 20s ease infinite;
+}
+@keyframes gradientBG {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+}
+.message-container {
+    display:none; color:white; max-width:800px; font-size:24px; line-height:1.6; text-shadow:0 0 10px rgba(0,0,0,0.5);
+}
+button {
+    padding:12px 30px; font-size:20px; border:none; border-radius:30px;
+    background:white; color:#ff4e50; cursor:pointer; margin-top:20px;
+    box-shadow:0 0 15px rgba(255,255,255,0.7); transition:transform 0.3s;
+}
+button:hover {transform:scale(1.1);}
+.float {
+    position:absolute; bottom:-50px; animation:floatUp linear infinite; opacity:0.85; user-select:none;
+}
+@keyframes floatUp {
+    from { transform:translateY(0); opacity:0; }
+    to { transform:translateY(-120vh); opacity:1; }
+}
+</style>
+</head>
+<body>
+
+<div class="message-container" id="message">
+<h1 id="name"></h1>
+<p id="romance-text"></p>
+<button id="love-btn">Click Me ??</button>
+<button id="music-btn">Play/Pause Music</button>
+</div>
+
+<audio id="bg-music" loop>
+<source src="data:audio/mpeg;base64,//INSERT YOUR BASE64 MP3 DATA HERE" type="audio/mpeg">
+</audio>
+
+<script>
+// ???? ?????? ????????
+const nameText = "Eng : Fatma";
+const romanceText = "You will be the most beautiful engineer I trust u with all my heart.\n\nMy dearest Fatma, from the moment I met you, my life has been brighter. Every heartbeat whispers your name, every thought carries your smile. Your presence is like the warmest sun on a cold winter day, and your laugh is the melody I want to wake up to forever. With you, every moment feels magical, every dream feels reachable. I promise to cherish, protect, and adore you always. You are my heart, my soul, and the reason I believe in love like never before.";
+
+// ????? ????? ??? ???
+const nameDiv = document.getElementById("name");
+let i=0;
+function typeWriter() {
+    if(i<nameText.length) {
+        nameDiv.innerHTML += nameText.charAt(i);
+        i++;
+        setTimeout(typeWriter,180);
+    }
+}
+
+// ???? ????? ?????
+const symbols = ["&hearts;","&#127801;","&#9733;","&#128150;"];
+for(let j=0;j<60;j++){
+    let el=document.createElement("div");
+    el.className="float";
+    el.innerHTML=symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left=Math.random()*100+"vw";
+    el.style.fontSize=(20+Math.random()*35)+"px";
+    el.style.animationDuration=(5+Math.random()*6)+"s";
+    document.body.appendChild(el);
+}
+
+// Password
+function askPassword() {
+    let pass1 = prompt("Enter first password:");
+    if(pass1==="6-11-2021") {
+        let pass2 = prompt("Enter second password:");
+        if(pass2==="fatma"){
+            document.getElementById("message").style.display="block";
+            typeWriter();
+            document.getElementById("romance-text").innerText = romanceText;
+        } else {
+            alert("Wrong second password!");
+        }
+    } else {
+        alert("Wrong first password!");
+    }
+}
+
+// ?? ????? ?????? ????????
+const music = document.getElementById("bg-music");
+document.getElementById("music-btn").onclick = ()=> {
+    if(music.paused) music.play();
+    else music.pause();
+};
+
+window.onload = askPassword;
+
+document.getElementById("love-btn").onclick = ()=> alert("I love you forever ??");
+</script>
+
+</body>
+</html>
